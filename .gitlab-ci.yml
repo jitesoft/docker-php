@@ -46,6 +46,7 @@ check:
           -F ref=master \
           -F "variables[PHP_KEY]=${MINOR}" \
           -F "variables[VERSION]=${FULL_VERSION}" \
+          -F "variables[MINOR]=${MINOR}" \
           -F "variables[BUILD]=true" \
           -F "variables[TAGS]=${TAGS}" \
           -F "variables[DOWNLOAD_URL]=https://www.php.net/distributions/php-${FULL_VERSION}.tar.xz" \
@@ -127,7 +128,7 @@ download:
     - mkdir src
     - tar -Jxhf php.tar.xz -C src/ --strip-components=1
     - adduser -u 82 -D -S -G www-data www-data
-    - echo "Building ${VERSION}"
+    - echo "Building ${VERSION} - minor (${MINOR})"
     - cd src
     - EXTRA=""
     - |
