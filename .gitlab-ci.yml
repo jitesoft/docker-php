@@ -133,7 +133,7 @@ download:
     - |
       if [ "${MINOR}" = "8.6" ]; then
         EXTRA="${EXTRA} --enable-pic"
-      elif [ "${MINOR}" = "8.7" ]; then
+      else
         EXTRA="${EXTRA} --with-pic"
       fi
     - |
