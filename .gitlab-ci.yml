@@ -131,15 +131,20 @@ download:
     - cd src
     - EXTRA=""
     - |
+      if [ "${MINOR}" = "8.6" ]; then
+        EXTRA="${EXTRA} --enable-pic"
+      elif [ "${MINOR}" = "8.7" ]; then
+        EXTRA="${EXTRA} --with-pic"
+      fi
+    - |
       ./configure ${TYPE_FLAGS} \
         --prefix=/usr/local \
         --disable-short-tags \
         --build="$(cat /etc/apk/arch)-linux-musl" \
         --host="$(cat /etc/apk/arch)-linux-musl" \
         --with-config-file-path=/usr/local/etc/php \
-        --with-config-file-scan-dir=/usr/local/etc/php/conf.d \
+        --with-config-file-scan-dir=/usr/local/etc/php/conf.d ${EXTRA} \
         --enable-option-checking=fatal \
-        --enable-pic \
         --with-openssl \
         --with-sodium \
         --with-mhash \
